@@ -26,13 +26,16 @@ func parsePackage(data string) (int, time.Duration, error) {
 	if err != nil {
 		return 0, 0, fmt.Errorf("не удалось преобразовать количество шагов")
 	}
-	if numberOfSteps < 0 {
+	if numberOfSteps <= 0 {
 		return 0, 0, fmt.Errorf("количество шагов не может быть отрицательным") //проверка, что кол-во шагов не равно 0
 	}
 
 	duration, err := time.ParseDuration(slice[1]) // преобразую продолжительность в формат времени
 	if err != nil {
 		return 0, 0, fmt.Errorf("не удалось преобразовать продолжительность прогулки")
+	}
+	if duration <= 0 {
+		return 0, 0, fmt.Errorf("продолжительность должна быть больше 0")
 	}
 
 	return numberOfSteps, duration, nil
@@ -41,7 +44,6 @@ func parsePackage(data string) (int, time.Duration, error) {
 func DayActionInfo(data string, weight, height float64) string {
 	numberOfSteps, duration, err := parsePackage(data) //получаем данные о количестве шагов и продолжительности прогулки
 	if err != nil {
-		fmt.Println("неверный формат данных")
 		return ""
 	}
 
@@ -49,9 +51,8 @@ func DayActionInfo(data string, weight, height float64) string {
 	distanceKm := distanceM / mInKm                                                              //расчет дистанции в километрах
 	calories, err := spentcalories.WalkingSpentCalories(numberOfSteps, weight, height, duration) //расчет каллорий
 	if err != nil {
-		fmt.Println("Ошибка при расчёте калорий:", err)
 		return ""
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.", numberOfSteps, distanceKm, calories)
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал\n", numberOfSteps, distanceKm, calories)
 }

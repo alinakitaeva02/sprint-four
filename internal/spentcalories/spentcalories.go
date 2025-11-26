@@ -26,6 +26,10 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 		return 0, "", 0, fmt.Errorf("не удалось преобразовать количество шагов")
 	}
 
+	if numberOfSteps <= 0 {
+		return 0, "", 0, fmt.Errorf("количество шагов должно быть больше 0")
+	}
+
 	activity := strings.ToLower(strings.TrimSpace(training[1])) //поддержка названий на русском языке
 	var activityEn string
 	switch activity {
@@ -40,6 +44,10 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	duration, err := time.ParseDuration(training[2]) // преобразую продолжительность в формат времени
 	if err != nil {
 		return 0, "", 0, fmt.Errorf("не удалось преобразовать продолжительность прогулки")
+	}
+
+	if duration <= 0 {
+		return 0, "", 0, fmt.Errorf("продолжительность должна быть больше 0")
 	}
 	return numberOfSteps, activityEn, duration, nil
 }
@@ -126,6 +134,6 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	default:
 		return "", fmt.Errorf("неизвестный тип тренировки")
 	}
-	result := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f", activityName, hours, dist, speed, calories)
+	result := fmt.Sprintf("Тип тренировки: %s\nДлительность: %.2f ч.\nДистанция: %.2f км.\nСкорость: %.2f км/ч\nСожгли калорий: %.2f\n", activityName, hours, dist, speed, calories)
 	return result, nil
 }
