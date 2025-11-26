@@ -2,6 +2,7 @@ package daysteps
 
 import (
 	"fmt"
+	"log"
 	"strconv"
 	"strings"
 	"time"
@@ -44,6 +45,7 @@ func parsePackage(data string) (int, time.Duration, error) {
 func DayActionInfo(data string, weight, height float64) string {
 	numberOfSteps, duration, err := parsePackage(data) //получаем данные о количестве шагов и продолжительности прогулки
 	if err != nil {
+		log.Println(err)
 		return ""
 	}
 
@@ -51,8 +53,9 @@ func DayActionInfo(data string, weight, height float64) string {
 	distanceKm := distanceM / mInKm                                                              //расчет дистанции в километрах
 	calories, err := spentcalories.WalkingSpentCalories(numberOfSteps, weight, height, duration) //расчет каллорий
 	if err != nil {
+		log.Println(err)
 		return ""
 	}
 
-	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал\n", numberOfSteps, distanceKm, calories)
+	return fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n", numberOfSteps, distanceKm, calories)
 }
